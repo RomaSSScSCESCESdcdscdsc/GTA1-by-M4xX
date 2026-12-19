@@ -28,7 +28,7 @@ jobs:
 
       - name: Prepare electron-builder config
         run: |
-          node -e "const fs = require('fs'); const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')); pkg.name = 'city-crime-3d'; pkg.productName = 'City Crime 3D'; pkg.description = pkg.description || 'City Crime 3D'; pkg.author = pkg.author || 'M4xX'; pkg.main = 'electron/main.js'; fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));"
+          node -e "const fs = require('fs'); if (fs.existsSync('electron/main.js')) fs.renameSync('electron/main.js', 'electron/main.cjs'); const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')); pkg.name = 'city-crime-3d'; pkg.productName = 'City Crime 3D'; pkg.description = pkg.description || 'City Crime 3D'; pkg.author = pkg.author || 'M4xX'; pkg.main = 'electron/main.cjs'; fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));"
           node -e "const fs = require('fs'); fs.writeFileSync('electron-builder.json', JSON.stringify({ appId: 'com.m4xx.citycrime3d', productName: 'City Crime 3D', directories: { output: 'release' }, files: ['dist/**/*', 'electron/**/*'], win: { target: ['portable'] } }, null, 2));"
 
       - name: Package EXE
