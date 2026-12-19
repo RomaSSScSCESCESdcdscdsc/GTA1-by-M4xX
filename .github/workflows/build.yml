@@ -26,8 +26,13 @@ jobs:
       - name: Build Vite app
         run: npm run build
 
+      - name: Prepare electron-builder config
+        run: |
+          node -e "const fs = require('fs'); const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')); pkg.name = 'city-crime-3d'; pkg.productName = 'City Crime 3D'; pkg.description = pkg.description || 'City Crime 3D'; pkg.author = pkg.author || 'M4xX'; pkg.main = 'electron/main.js'; fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));"
+          node -e "const fs = require('fs'); fs.writeFileSync('electron-builder.json', JSON.stringify({ appId: 'com.m4xx.citycrime3d', productName: 'City Crime 3D', directories: { output: 'release' }, files: ['dist/**/*', 'electron/**/*'], win: { target: ['portable'] } }, null, 2));"
+
       - name: Package EXE
-        run: npx electron-builder --win portable --config.directories.output=release --config.win.target=portable --config.extraMetadata.main=electron/main.js --config.files='["dist/**/*","electron/**/*"]'
+        run: npx electron-builder --win portable --config electron-builder.json --publish never
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
